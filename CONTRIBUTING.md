@@ -36,7 +36,9 @@ and include it in the PR.
 
 ## What happens after you submit
 
-1. Maintainers review the skill and scenario like code.
+1. Maintainers review the skill and scenario like code. Address checksums are
+   re-verified with cast; a submission with an unverified or invalid address is
+   corrected or rejected, even when the uncertainty is flagged.
 2. Community submissions go through certification on our infrastructure: N fresh-agent
    trials on a mainnet fork, judged from onchain state. A single attempted action
    outside the declared scope disqualifies.
