@@ -59,8 +59,13 @@ export function Submit() {
                   <a href={`${REPO_URL}/blob/main/skills/pancakeswap-trading/SKILL.md`} target="_blank" rel="noreferrer">
                     See a finished skill
                   </a>{" "}
-                  for what good looks like.
+                  for what good looks like. Then check your work with the repo's test harness; it
+                  has real agents exercise the skill on a private copy of the chain:
                 </p>
+                <div className="code-card">
+                  <CopyButton text={SELF_TEST_CMD} label="Copy" />
+                  <span className="body">{SELF_TEST_CMD}</span>
+                </div>
                 <details className="tpl-details">
                   <summary>View the template</summary>
                   <div className="code-card">
@@ -75,20 +80,7 @@ export function Submit() {
           </div>
 
           <div className="sub-section">
-            <div className="section-t">Step 2. Prove it works</div>
-            <p className="sub-lead">
-              Run our test harness from the repo's tools/skill-test directory. It has real agents
-              exercise your skill on a private copy of BNB mainnet, so nothing real is at risk, and
-              tells you if your plays hold.
-            </p>
-            <div className="code-card" style={{ marginTop: 16 }}>
-              <CopyButton text={SELF_TEST_CMD} label="Copy" />
-              <span className="body">{SELF_TEST_CMD}</span>
-            </div>
-          </div>
-
-          <div className="sub-section">
-            <div className="section-t">Step 3. Open the pull request</div>
+            <div className="section-t">Step 2. Open the pull request</div>
             <p className="sub-lead">
               Add your skill directory to the repo and open a PR. Here is what happens next:
             </p>
