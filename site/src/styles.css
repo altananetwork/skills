@@ -179,8 +179,8 @@ footer { border-top: 1px solid #232320; background: var(--ink); color: #8a8a85; 
 }
 
 /* dark command / value card (no monospace: weight + surface do the work) */
-.install { font-size: 14.5px; background: var(--ink); color: #fff; border-radius: 12px; padding: 22px 24px; line-height: 1.9; }
-.install .c { color: #8a8a85; }
+.install { font-size: 14.5px; background: var(--fog); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; line-height: 1.9; }
+.install .c { color: var(--muted); }
 .install b { font-weight: 500; }
 
 /* use-this-skill CTA block */
@@ -189,22 +189,26 @@ footer { border-top: 1px solid #232320; background: var(--ink); color: #8a8a85; 
 .use-step-label { font-size: 14px; font-weight: 600; color: var(--ink); margin: 18px 0 10px; }
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
 .tab {
-  font-size: 13px; font-weight: 500; border: 1px solid var(--line); background: #fff;
-  color: var(--body); border-radius: 999px; padding: 6px 14px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line); background: #fff; border-radius: 999px;
+  width: 40px; height: 40px; padding: 0; opacity: 0.55; transition: all 0.15s;
 }
-.tab.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.tab:hover { opacity: 1; border-color: var(--ink); }
+.tab.on { opacity: 1; border: 1.5px solid var(--ink); }
+.tab svg { display: block; }
 .cmd {
-  display: flex; align-items: center; gap: 14px; background: var(--ink); color: #fff;
-  border-radius: 10px; padding: 15px 16px 15px 20px; font-size: 14.5px; line-height: 1.5;
+  display: flex; align-items: center; gap: 14px; background: #fff; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 10px; padding: 14px 14px 14px 20px;
+  font-size: 14.5px; line-height: 1.5;
 }
 .cmd .cmd-text { flex: 1; font-weight: 500; word-break: break-word; }
 .copy-btn {
-  flex: none; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.08);
-  color: #fff; border-radius: 7px; padding: 7px 13px; font-size: 12.5px; font-weight: 500;
+  flex: none; border: 1px solid var(--line); background: #fff;
+  color: var(--ink); border-radius: 7px; padding: 7px 13px; font-size: 12.5px; font-weight: 500;
   transition: all 0.15s;
 }
-.copy-btn:hover { background: rgba(255, 255, 255, 0.16); }
-.copy-btn.done { color: var(--yellow); border-color: rgba(242, 203, 69, 0.4); }
+.copy-btn:hover { border-color: var(--ink); }
+.copy-btn.done { color: var(--blue); border-color: var(--blue-soft); background: var(--blue-tint); }
 .use-note { margin-top: 16px; font-size: 13px; line-height: 1.55; color: var(--body); }
 
 /* rail panels */

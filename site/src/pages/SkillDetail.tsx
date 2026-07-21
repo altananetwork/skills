@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { CopyButton } from "../components/CopyButton";
+import { ClaudeIcon, CursorIcon, GeminiIcon, OpenAIIcon } from "../components/AgentIcons";
 import { parseSkill, PLAY_ICONS, type ParsedSkill } from "../lib/parseSkill";
 import {
   chainLabel,
@@ -13,11 +14,11 @@ import {
   type Entry,
 } from "../lib/registry";
 
-const TABS: { key: string; label: string; cmd: string }[] = [
-  { key: "claude", label: "Claude Code", cmd: "claude mcp add altana -- bunx @altananetwork/mcp" },
-  { key: "cursor", label: "Cursor", cmd: "cursor: add MCP server @altananetwork/mcp (Settings, MCP)" },
-  { key: "codex", label: "Codex", cmd: "codex mcp add altana -- bunx @altananetwork/mcp" },
-  { key: "gemini", label: "Gemini CLI", cmd: "gemini mcp add altana -- bunx @altananetwork/mcp" },
+const TABS: { key: string; label: string; icon: () => JSX.Element; cmd: string }[] = [
+  { key: "claude", label: "Claude Code", icon: () => <ClaudeIcon />, cmd: "claude mcp add altana -- bunx @altananetwork/mcp" },
+  { key: "cursor", label: "Cursor", icon: () => <CursorIcon />, cmd: "cursor: add MCP server @altananetwork/mcp (Settings, MCP)" },
+  { key: "codex", label: "Codex", icon: () => <OpenAIIcon />, cmd: "codex mcp add altana -- bunx @altananetwork/mcp" },
+  { key: "gemini", label: "Gemini CLI", icon: () => <GeminiIcon />, cmd: "gemini mcp add altana -- bunx @altananetwork/mcp" },
 ];
 
 export function SkillDetail() {
@@ -118,8 +119,10 @@ export function SkillDetail() {
                   type="button"
                   className={i === tab ? "tab on" : "tab"}
                   onClick={() => setTab(i)}
+                  title={t.label}
+                  aria-label={t.label}
                 >
-                  {t.label}
+                  {t.icon()}
                 </button>
               ))}
             </div>
