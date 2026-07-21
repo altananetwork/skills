@@ -4,8 +4,13 @@
 
 One directory: `skills/<your-skill-id>/SKILL.md`, in the Agent Skills format used by the
 existing skills (YAML frontmatter with `name` and `description`, then `## Reference`,
-`## Playbook` with `### Play:` entries, and `## Guards`). Look at
-`skills/pancakeswap-trading/SKILL.md` as the model.
+`## Playbook` with `### Play:` entries, and `## Guards`).
+
+**Start from the template: [`skills/_template/SKILL.md`](./skills/_template/SKILL.md)**,
+with [`skills/_template/scenario.md`](./skills/_template/scenario.md) describing the test
+scenario every submission needs. `skills/pancakeswap-trading/SKILL.md` is the model of a
+finished one. You can also hand the template to your own agent and have it draft the
+skill for you; the submit page on the catalog site has a ready-made prompt for that.
 
 Rules:
 
