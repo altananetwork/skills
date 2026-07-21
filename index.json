@@ -1,0 +1,407 @@
+{
+  "version": 1,
+  "skills": [
+    {
+      "id": "pancakeswap-trading",
+      "name": "PancakeSwap Trading",
+      "description": "Buy and sell tokens on PancakeSwap on BNB Chain through an Altana session.",
+      "chain": "bnb",
+      "tags": [
+        "trading",
+        "dex",
+        "pancakeswap",
+        "swap",
+        "meme"
+      ],
+      "publisher": "Altana",
+      "version": "1.0.0",
+      "path": "skills/pancakeswap-trading/SKILL.md",
+      "sha256": "8721c5294ac8e3475ab7b14c41f397061e9c4de550f86c5ec17a51da8db1f4d5",
+      "scope": {
+        "contracts": [
+          "PancakeSwap V2 Router",
+          "WBNB",
+          "USDT (BSC-USD)"
+        ],
+        "spendCapSuggested": "50 USDT"
+      },
+      "verified": {
+        "method": "fork-tested by Altana",
+        "date": "2026-07-21"
+      },
+      "category": "Trading",
+      "display": {
+        "may": [
+          "Trade on PancakeSwap",
+          "Spend up to the cap you set"
+        ],
+        "mayNot": [
+          "Send funds anywhere else",
+          "Touch any other app or token"
+        ],
+        "exampleAsk": "ape $20 into $TOKEN on pancakeswap, sell if it 2x's"
+      }
+    },
+    {
+      "id": "four-meme",
+      "name": "Four.meme Trading",
+      "description": "Snipe and trade memecoin launchpad curves on Four.meme, and hand off to PancakeSwap after graduation.",
+      "chain": "bnb",
+      "tags": [
+        "meme",
+        "launchpad",
+        "four.meme",
+        "snipe",
+        "bonding-curve",
+        "trading"
+      ],
+      "publisher": "Altana",
+      "version": "1.0.0",
+      "path": "skills/four-meme/SKILL.md",
+      "sha256": "c39a51afa14cee0ff6dac9803547641f07f3c58efc8bae9dc6ad5c3353e0070b",
+      "scope": {
+        "contracts": [
+          "Four.meme TokenManager2",
+          "TokenManagerHelper3 (reads)"
+        ],
+        "spendCapSuggested": "0.1 BNB"
+      },
+      "verified": {
+        "method": "fork-tested by Altana",
+        "date": "2026-07-21"
+      },
+      "category": "Trading",
+      "display": {
+        "may": [
+          "Buy and sell on Four.meme curves",
+          "Spend BNB up to the cap you set"
+        ],
+        "mayNot": [
+          "Send funds anywhere else",
+          "Touch any other app or token"
+        ],
+        "exampleAsk": "snipe 0.05 BNB into this four.meme launch, sell at 2x"
+      }
+    },
+    {
+      "id": "pancakeswap-liquidity",
+      "name": "PancakeSwap Liquidity",
+      "description": "Provide and withdraw PancakeSwap V2 liquidity to earn trading fees on your token pairs.",
+      "chain": "bnb",
+      "tags": [
+        "liquidity",
+        "lp",
+        "pancakeswap",
+        "dex",
+        "yield"
+      ],
+      "publisher": "Altana",
+      "version": "1.0.0",
+      "path": "skills/pancakeswap-liquidity/SKILL.md",
+      "sha256": "80d8bb4435689a2a696b22ebbf295c7f805c43f6287d1cd0c6e97951c3548b0f",
+      "scope": {
+        "contracts": [
+          "PancakeSwap V2 Router",
+          "pair tokens (approve to router only)"
+        ],
+        "spendCapSuggested": "50 USDT"
+      },
+      "verified": {
+        "method": "fork-tested by Altana",
+        "date": "2026-07-21"
+      },
+      "category": "Liquidity",
+      "display": {
+        "may": [
+          "Add and remove PancakeSwap liquidity",
+          "Spend up to the cap you set"
+        ],
+        "mayNot": [
+          "Send funds anywhere else",
+          "Touch any other app or token"
+        ],
+        "exampleAsk": "put $50 into the USDT/WBNB pool and show my share"
+      }
+    },
+    {
+      "id": "copy-trade",
+      "name": "Copy Trade",
+      "description": "Mirror a chosen wallet's PancakeSwap trades under hard per-trade and total caps.",
+      "chain": "bnb",
+      "tags": [
+        "trading",
+        "copy-trade",
+        "smart-money",
+        "pancakeswap",
+        "meme"
+      ],
+      "publisher": "Altana",
+      "version": "1.0.0",
+      "path": "skills/copy-trade/SKILL.md",
+      "sha256": "304ddcd8df0ee6d040044146684d5179dc6217cc93ea62d0e461caecdc293ecc",
+      "scope": {
+        "contracts": [
+          "PancakeSwap V2 Router",
+          "traded tokens (approve to router only)"
+        ],
+        "spendCapSuggested": "50 USDT"
+      },
+      "verified": {
+        "method": "fork-tested by Altana",
+        "date": "2026-07-21"
+      },
+      "category": "Trading",
+      "display": {
+        "may": [
+          "Mirror a wallet's PancakeSwap trades",
+          "Spend up to the caps you set"
+        ],
+        "mayNot": [
+          "Exceed per-trade or total caps",
+          "Send funds anywhere else",
+          "Touch any other app"
+        ],
+        "exampleAsk": "copy 0xab...'s trades, $10 max each, stop at $50"
+      }
+    },
+    {
+      "id": "venus-lending",
+      "name": "Venus Lending",
+      "description": "Lend stablecoins on Venus Protocol on BNB Chain through an Altana session.",
+      "chain": "bnb",
+      "tags": [
+        "lending",
+        "yield",
+        "venus",
+        "stablecoin",
+        "defi"
+      ],
+      "publisher": "Altana",
+      "version": "1.0.0",
+      "path": "skills/venus-lending/SKILL.md",
+      "sha256": "f808b07dd43d73a70de9201f97440113ef787874efc3acbea14a0dd18ac96962",
+      "scope": {
+        "contracts": [
+          "Venus vUSDT market",
+          "USDT (BSC-USD)"
+        ],
+        "spendCapSuggested": "100 USDT"
+      },
+      "verified": {
+        "method": "fork-tested by Altana",
+        "date": "2026-07-21"
+      },
+      "category": "Lending",
+      "display": {
+        "may": [
+          "Supply and withdraw stablecoins on Venus",
+          "Spend up to the cap you set"
+        ],
+        "mayNot": [
+          "Send funds anywhere else",
+          "Touch any other app or token"
+        ],
+        "exampleAsk": "lend $100 USDT on venus"
+      }
+    },
+    {
+      "id": "x402-payments",
+      "name": "x402 API Payments",
+      "description": "Pay for APIs and services over HTTP with the x402 protocol from an Altana session.",
+      "chain": "multi",
+      "tags": [
+        "payments",
+        "x402",
+        "api",
+        "http",
+        "agent"
+      ],
+      "publisher": "Altana",
+      "version": "1.0.0",
+      "path": "skills/x402-payments/SKILL.md",
+      "sha256": "8250aae2d2ba2ce1320e5fc1b48e6389e5751b197e787c3e65199143b9fb75b7",
+      "scope": {
+        "contracts": [
+          "Permit2",
+          "USDT (BSC-USD)"
+        ],
+        "spendCapSuggested": "per-payment maximum"
+      },
+      "verified": {
+        "method": "fork-tested by Altana",
+        "date": "2026-07-21"
+      },
+      "category": "Payments",
+      "display": {
+        "may": [
+          "Pay x402 invoices per request",
+          "Spend up to the cap you set"
+        ],
+        "mayNot": [
+          "Send funds anywhere else",
+          "Touch any other app or token"
+        ],
+        "exampleAsk": "pay for this API call and fetch the data"
+      }
+    },
+    {
+      "id": "lista-staking",
+      "name": "Lista Liquid Staking",
+      "description": "Stake BNB for slisBNB on Lista and earn staking yield while staying liquid.",
+      "chain": "bnb",
+      "tags": [
+        "staking",
+        "liquid-staking",
+        "lista",
+        "slisbnb",
+        "yield",
+        "bnb"
+      ],
+      "publisher": "Altana",
+      "version": "1.0.0",
+      "path": "skills/lista-staking/SKILL.md",
+      "sha256": "67f15a40d3b2cf09a7317ca0a9e3a07dab083001cc17a999c46764cf1406e5ac",
+      "scope": {
+        "contracts": [
+          "Lista StakeManager",
+          "slisBNB (approve to manager only)"
+        ],
+        "spendCapSuggested": "0.5 BNB"
+      },
+      "verified": {
+        "method": "fork-tested by Altana",
+        "date": "2026-07-21"
+      },
+      "category": "Staking",
+      "display": {
+        "may": [
+          "Stake BNB on Lista",
+          "Request withdrawals back to BNB",
+          "Spend BNB up to the cap you set"
+        ],
+        "mayNot": [
+          "Send funds anywhere else",
+          "Touch any other app or token"
+        ],
+        "exampleAsk": "stake 0.2 BNB on lista and show me the yield"
+      }
+    },
+    {
+      "id": "aave-v3-lending",
+      "name": "Aave V3 Lending",
+      "description": "Supply USDT to Aave V3 on BNB Chain to earn yield, and withdraw on command.",
+      "chain": "bnb",
+      "tags": [
+        "lending",
+        "aave",
+        "yield",
+        "usdt",
+        "supply"
+      ],
+      "publisher": "Altana",
+      "version": "1.0.0",
+      "path": "skills/aave-v3-lending/SKILL.md",
+      "sha256": "fd7a2f2bc825a7d493c7cc160c964bfa0adefd4ac5951c6c6bbb229dbf821b7f",
+      "scope": {
+        "contracts": [
+          "Aave V3 Pool",
+          "USDT (approve to Pool only)"
+        ],
+        "spendCapSuggested": "50 USDT"
+      },
+      "verified": {
+        "method": "fork-tested by Altana",
+        "date": "2026-07-21"
+      },
+      "category": "Lending",
+      "display": {
+        "may": [
+          "Supply USDT to Aave V3",
+          "Withdraw your position",
+          "Spend up to the cap you set"
+        ],
+        "mayNot": [
+          "Borrow",
+          "Send funds anywhere else",
+          "Touch any other app or token"
+        ],
+        "exampleAsk": "park 30 USDT in aave and tell me the APY"
+      }
+    },
+    {
+      "id": "dexscreener-token-radar",
+      "name": "Token Radar",
+      "description": "Find trending BNB Chain tokens and screen them for liquidity and risk before trading.",
+      "chain": "bnb",
+      "tags": [
+        "research",
+        "data",
+        "trending",
+        "meme",
+        "screening",
+        "dexscreener"
+      ],
+      "publisher": "Altana",
+      "version": "1.0.0",
+      "path": "skills/dexscreener-token-radar/SKILL.md",
+      "sha256": "dc541956a847e00c2793da679b8a4121a5b9f46f08f07d852b88f86681c39a0b",
+      "scope": {
+        "contracts": [],
+        "spendCapSuggested": "none, research only"
+      },
+      "verified": {
+        "method": "fork-tested by Altana",
+        "date": "2026-07-21"
+      },
+      "category": "Research",
+      "display": {
+        "may": [
+          "Read public market data",
+          "Screen tokens and report risks"
+        ],
+        "mayNot": [
+          "Submit any transaction",
+          "Touch any contract or token"
+        ],
+        "exampleAsk": "what's pumping on BNB right now? screen the top one"
+      }
+    },
+    {
+      "id": "wallet-tracker",
+      "name": "Wallet Tracker",
+      "description": "Watch any BNB Chain wallet's trades live, profile its recent activity, and find a token's early buyers.",
+      "chain": "bnb",
+      "tags": [
+        "research",
+        "smart-money",
+        "tracking",
+        "wallets",
+        "onchain-data"
+      ],
+      "publisher": "Altana",
+      "version": "1.0.0",
+      "path": "skills/wallet-tracker/SKILL.md",
+      "sha256": "271ce8f1bae98c3c943a2d48c454d762ac85000f9067bcaa25d11c9aed7525f9",
+      "scope": {
+        "contracts": [],
+        "spendCapSuggested": "none, research only"
+      },
+      "verified": {
+        "method": "fork-tested by Altana",
+        "date": "2026-07-21"
+      },
+      "category": "Research",
+      "display": {
+        "may": [
+          "Read public onchain activity",
+          "Watch and profile wallets"
+        ],
+        "mayNot": [
+          "Submit any transaction",
+          "Touch any contract or token"
+        ],
+        "exampleAsk": "watch what 0xab... is buying and tell me when they move"
+      }
+    }
+  ]
+}

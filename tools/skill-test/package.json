@@ -1,0 +1,12 @@
+{
+  "name": "@altananetwork/skill-test",
+  "private": true,
+  "type": "module",
+  "bin": { "skill-test": "./skill-test.ts" },
+  "scripts": {
+    "skill-test": "bun skill-test.ts"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  }
+}
