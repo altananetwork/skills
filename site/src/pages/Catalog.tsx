@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { AgentRow, SearchIcon } from "../components/AgentIcons";
 import { chainLabel, fetchRegistry, logoUrl, type Entry } from "../lib/registry";
 
@@ -13,8 +13,20 @@ function AuthorTag({ entry }: { entry: Entry }) {
 
 function Card({ entry }: { entry: Entry }) {
   const { url, square } = logoUrl(entry.id);
+  const navigate = useNavigate();
   return (
-    <div className="card">
+    <div
+      className="card"
+      role="link"
+      tabIndex={0}
+      onClick={(e) => {
+        if ((e.target as HTMLElement).closest("a")) return;
+        navigate(`/skill/${entry.id}`);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") navigate(`/skill/${entry.id}`);
+      }}
+    >
       <div className="card-top">
         <img className={square ? "plogo sq" : "plogo"} src={url} alt={entry.name || entry.id} />
         <div>
