@@ -6,92 +6,80 @@ const SELF_TEST_CMD = "bun run skill-test --skill ../../skills/<your-skill-id> -
 
 const AGENT_PROMPT = `Read the Altana skill template at ${REPO_URL}/blob/main/skills/_template/SKILL.md and the example at ${REPO_URL}/blob/main/skills/pancakeswap-trading/SKILL.md. Write a SKILL.md for <protocol> following the template exactly: one capability, checksummed addresses in a table, plays with parameters and Typical time lines, and explicit guards. Then write the test scenario described in tools/skill-test/scenarios and self-test with the harness.`;
 
-const REVIEWER_CHECKS = [
-  "One capability per skill, described in plain language",
-  "Guards present in every play",
-  "A test scenario included",
-  "Addresses checksummed",
-  "Plain language throughout, no jargon",
-];
-
 export function Submit() {
   const [template, setTemplate] = useState<string | null>(null);
-  const [templateMissing, setTemplateMissing] = useState(false);
 
   useEffect(() => {
-    fetchSkillMd("_template").then((md) => {
-      if (md) setTemplate(md);
-      else setTemplateMissing(true);
-    });
+    fetchSkillMd("_template").then((md) => setTemplate(md || null));
   }, []);
 
   return (
     <>
       <section className="hero">
         <div className="wrap">
-          <h1>Submit a skill</h1>
+          <h1>
+            Put your protocol
+            <br />
+            in every agent
+          </h1>
           <p className="intro">
-            Package your protocol's know-how in one file. Self-test it with the harness, open a pull
-            request, and once it passes on a fork of BNB mainnet it goes live for every agent.
+            A skill is one markdown file that teaches AI agents how to use your protocol, always
+            inside the limits their owner sets. Submit one, and every agent connected to Altana can
+            find it and act on it. The whole process is a pull request.
           </p>
-        </div>
-      </section>
-
-      <section className="band">
-        <div className="wrap">
-          <div className="band-inner">
-            <div>
-              <h2>Three steps to live</h2>
-              <p>
-                Write the file, prove it works on a private copy of the chain, and open a pull
-                request. We review, test, and list it.
-              </p>
-            </div>
-            <div className="band-steps">
-              <div className="step">
-                <span className="n">1</span>
-                <b>Write it</b>
-                <span>One SKILL.md with your protocol's know-how and plays</span>
-              </div>
-              <div className="step">
-                <span className="n">2</span>
-                <b>Self-test it</b>
-                <span>Run the harness so real agents exercise it on a fork</span>
-              </div>
-              <div className="step">
-                <span className="n">3</span>
-                <b>Open a PR</b>
-                <span>We review, fork-test, and list it with its results</span>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
       <section className="shelf">
         <div className="wrap submit-blocks">
-          <div className="sub-section">
-            <div className="section-t">Start from the template</div>
-            <p className="sub-lead">
-              Every skill is one SKILL.md. Copy this template and fill in your protocol's addresses,
-              quirks, and plays.
-            </p>
-            <div className="code-card" style={{ marginTop: 16 }}>
-              <CopyButton text={template || ""} label="Copy" />
-              <span className="body">
-                {template ??
-                  (templateMissing
-                    ? "Template is loading from the repository. If it does not appear, find it at skills/_template/SKILL.md in the repo."
-                    : "Loading template…")}
-              </span>
+          <div className="sub-section" style={{ marginTop: 0 }}>
+            <div className="section-t">Step 1. Get the file written</div>
+            <p className="sub-lead">Two ways to produce the same thing: one SKILL.md.</p>
+            <div className="paths">
+              <div className="path reco">
+                <h3>
+                  Let your agent write it
+                  <span className="path-tag">Fastest</span>
+                </h3>
+                <p>
+                  Paste this into Claude, Cursor, or any coding agent, with your protocol's name
+                  filled in. It reads our template and a finished example, writes the skill, and
+                  tests it.
+                </p>
+                <div className="code-card">
+                  <CopyButton text={AGENT_PROMPT} label="Copy" />
+                  <span className="body">{AGENT_PROMPT}</span>
+                </div>
+              </div>
+              <div className="path">
+                <h3>Write it yourself</h3>
+                <p>
+                  Copy the annotated template and fill in your protocol's addresses, quirks, and
+                  plays.{" "}
+                  <a href={`${REPO_URL}/blob/main/skills/pancakeswap-trading/SKILL.md`} target="_blank" rel="noreferrer">
+                    See a finished skill
+                  </a>{" "}
+                  for what good looks like.
+                </p>
+                <details className="tpl-details">
+                  <summary>View the template</summary>
+                  <div className="code-card">
+                    <CopyButton text={template || ""} label="Copy" />
+                    <span className="body">
+                      {template ?? "Loading the template. It also lives at skills/_template/SKILL.md in the repo."}
+                    </span>
+                  </div>
+                </details>
+              </div>
             </div>
           </div>
 
           <div className="sub-section">
-            <div className="section-t">Self-test it</div>
+            <div className="section-t">Step 2. Prove it works</div>
             <p className="sub-lead">
-              Run the harness from tools/skill-test. It spins up real agents against a fork of BNB
-              mainnet and reports whether your plays hold.
+              Run our test harness from the repo's tools/skill-test directory. It has real agents
+              exercise your skill on a private copy of BNB mainnet, so nothing real is at risk, and
+              tells you if your plays hold.
             </p>
             <div className="code-card" style={{ marginTop: 16 }}>
               <CopyButton text={SELF_TEST_CMD} label="Copy" />
@@ -100,32 +88,31 @@ export function Submit() {
           </div>
 
           <div className="sub-section">
-            <div className="section-t">What reviewers check</div>
-            <ul className="check-list">
-              {REVIEWER_CHECKS.map((c) => (
-                <li key={c}>
-                  <span className="ok"></span> {c}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="sub-section">
-            <div className="section-t">Ask your agent to write it</div>
+            <div className="section-t">Step 3. Open the pull request</div>
             <p className="sub-lead">
-              Paste this into your coding agent. It reads the template and example, writes your
-              SKILL.md, and self-tests it with the harness.
+              Add your skill directory to the repo and open a PR. Here is what happens next:
             </p>
-            <div className="code-card" style={{ marginTop: 16 }}>
-              <CopyButton text={AGENT_PROMPT} label="Copy" />
-              <span className="body">{AGENT_PROMPT}</span>
+            <ul className="after-list">
+              <li>
+                <span className="n2">1</span>
+                We review it like code: one capability per skill, guards in every play, checksummed
+                addresses, a test scenario included.
+              </li>
+              <li>
+                <span className="n2">2</span>
+                We run the same fork test on our infrastructure.
+              </li>
+              <li>
+                <span className="n2">3</span>
+                On a pass it goes live on this shelf, and every agent connected to Altana can use
+                it.
+              </li>
+            </ul>
+            <div style={{ marginTop: 22 }}>
+              <a className="btn btn-primary" href={`${REPO_URL}/compare`} target="_blank" rel="noreferrer">
+                Open a pull request →
+              </a>
             </div>
-          </div>
-
-          <div className="sub-section pr-cta">
-            <a className="btn btn-ghost" href={`${REPO_URL}/compare`} target="_blank" rel="noreferrer">
-              Open a pull request →
-            </a>
           </div>
         </div>
       </section>
