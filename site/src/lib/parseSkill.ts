@@ -77,15 +77,14 @@ export function parseSkill(md: string | null): ParsedSkill {
       const playName = (lines.shift() || "").trim();
       if (!playName) continue;
       let desc = "";
-      let time: string | null = null;
+      // Scan the whole play for its Typical time line: it sits after the
+      // description paragraph, past the blank line that ends the desc scan.
+      const tm = chunk.match(/^\*\*Typical time:\*\*\s*(.+)$/im);
+      const time: string | null = tm ? tm[1].trim() : null;
       const para: string[] = [];
       for (const raw of lines) {
         const line = raw.trim();
-        const tm = line.match(/^\*\*Typical time:\*\*\s*(.+)$/i);
-        if (tm) {
-          time = tm[1].trim();
-          continue;
-        }
+        if (/^\*\*Typical time:\*\*/i.test(line)) continue;
         if (!line) {
           if (para.length) break;
           continue;

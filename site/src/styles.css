@@ -170,12 +170,19 @@ footer { border-top: 1px solid #232320; background: var(--ink); color: #8a8a85; 
   color: var(--blue-deep); display: flex; align-items: center; justify-content: center;
   font-size: 15px; font-weight: 600; flex: none;
 }
+.play > div { min-width: 0; }
 .play-name { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
 .play-desc { margin-top: 2px; font-size: 14px; line-height: 1.5; color: var(--body); }
 .play-time {
   margin-left: auto; font-size: 12px; font-weight: 500; letter-spacing: 0.02em;
   color: var(--blue); background: var(--blue-tint); border-radius: 999px; padding: 5px 12px;
   white-space: nowrap;
+}
+/* Times run from "~5s" to a full sentence. Narrow screens cannot fit a long one
+   beside the text, so let it drop to its own line under the description. */
+@media (max-width: 640px) {
+  .play { display: grid; grid-template-columns: 36px 1fr; gap: 8px 16px; align-items: start; }
+  .play-time { grid-column: 2; justify-self: start; margin-left: 0; white-space: normal; }
 }
 
 /* dark command / value card (no monospace: weight + surface do the work) */
