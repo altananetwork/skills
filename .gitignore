@@ -1,5 +1,15 @@
 node_modules/
 tools/skill-test/runs/
-site/dist/
 .parked/
 .env
+
+# Next build output
+site/.next/
+site/out/
+next-env.d.ts
+
+# Synced into site/public by scripts/sync-data.ts at build; the repo root copies
+# are the source of truth.
+site/public/index.json
+site/public/skills/
+site/tsconfig.tsbuildinfo
