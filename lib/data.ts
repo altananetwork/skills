@@ -5,10 +5,10 @@ import "server-only";
 // with a legible error naming the offending component, instead of the opaque
 // "Can't resolve 'fs'" you get from dragging node:fs into the browser bundle.
 //
-// Everything is read from site/public, never from `../`. scripts/sync-data.ts is
-// the single thing that reaches outside the Next root directory, so a
-// misconfigured Vercel Root Directory fails loudly at prebuild rather than
-// silently rendering ten empty pages.
+// Everything is read from public/, which scripts/sync-data.ts fills at prebuild
+// from the registry at the repo root. The app and the registry share one tree,
+// so there is no Root Directory setting and no outside-the-root access to get
+// wrong.
 
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";

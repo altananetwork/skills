@@ -19,6 +19,8 @@
       "@/*": ["./*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules", "scripts"]
+  "include": ["next-env.d.ts", "app/**/*", "components/**/*", "lib/**/*", ".next/types/**/*.ts"],
+  // scripts/ and tools/ are Bun programs (bare .ts imports, import.meta.dir);
+  // they are not part of the Next compilation.
+  "exclude": ["node_modules", "scripts", "tools", ".parked"]
 }

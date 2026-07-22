@@ -4,12 +4,12 @@ tools/skill-test/runs/
 .env
 
 # Next build output
-site/.next/
-site/out/
+.next/
+out/
 next-env.d.ts
+tsconfig.tsbuildinfo
 
-# Synced into site/public by scripts/sync-data.ts at build; the repo root copies
-# are the source of truth.
-site/public/index.json
-site/public/skills/
-site/tsconfig.tsbuildinfo
+# Synced into public/ by scripts/sync-data.ts at build; the copies at the repo
+# root are the source of truth.
+public/index.json
+public/skills/

@@ -1,36 +1,31 @@
 #!/usr/bin/env bun
 /**
- * Prebuild step: copy the registry and the raw SKILL.md files from the repo root
- * into site/public, so Next serves them verbatim at /index.json and
- * /skills/<id>/SKILL.md.
+ * Prebuild step: copy the registry and the raw SKILL.md files into public/, so
+ * Next serves them verbatim at /index.json and /skills/<id>/SKILL.md.
  *
  * Next does not minify, re-encode, or hash anything in public/, so the bytes an
  * agent fetches are the exact bytes the sha256 in index.json was computed over.
  *
- * This is the ONLY thing that reads outside the Next root directory. Everything
- * at render time reads from public/, so a misconfigured Vercel Root Directory
- * fails here, loudly, instead of silently producing empty pages.
+ * The Next app lives at the repo root, next to the registry it publishes, so
+ * this reads and writes entirely inside one tree. No Vercel Root Directory and
+ * no outside-the-root file access is involved.
  *
  *   bun run scripts/sync-data.ts   (invoked by `bun run dev` and `bun run build`)
  */
 import { mkdirSync, copyFileSync, readFileSync, existsSync, rmSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 
-const SITE = resolve(import.meta.dir, "..");
-const REPO = resolve(SITE, "..");
-const PUBLIC = resolve(SITE, "public");
+const ROOT = resolve(import.meta.dir, "..");
+const PUBLIC = resolve(ROOT, "public");
 
 function copyInto(src: string, dest: string) {
   mkdirSync(dirname(dest), { recursive: true });
   copyFileSync(src, dest);
 }
 
-const indexSrc = resolve(REPO, "index.json");
+const indexSrc = resolve(ROOT, "index.json");
 if (!existsSync(indexSrc)) {
-  console.error(
-    `Cannot find ${indexSrc}.\n` +
-      "The build must run with the repo root available one level above site/.",
-  );
+  console.error(`Cannot find ${indexSrc}. The registry must sit at the repo root.`);
   process.exit(1);
 }
 
@@ -50,7 +45,7 @@ ids.push("_template");
 let copied = 0;
 const missing: string[] = [];
 for (const id of ids) {
-  const src = resolve(REPO, "skills", id, "SKILL.md");
+  const src = resolve(ROOT, "skills", id, "SKILL.md");
   if (existsSync(src)) {
     copyInto(src, resolve(PUBLIC, "skills", id, "SKILL.md"));
     copied++;
@@ -64,4 +59,4 @@ if (missing.length) {
   process.exit(1);
 }
 
-console.log(`Synced index.json + ${copied} SKILL.md file(s) into site/public`);
+console.log(`Synced index.json + ${copied} SKILL.md file(s) into public/`);

@@ -14,10 +14,10 @@ import { readFileSync, existsSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { createHash } from "node:crypto";
 
-const SITE = resolve(import.meta.dir, "..");
-const REPO = resolve(SITE, "..");
-const OUT = resolve(SITE, ".next", "server", "app");
-const PUBLIC = resolve(SITE, "public");
+const ROOT = resolve(import.meta.dir, "..");
+const REPO = ROOT;
+const OUT = resolve(ROOT, ".next", "server", "app");
+const PUBLIC = resolve(ROOT, "public");
 const ORIGIN = "https://skills.altana.network";
 
 let failures = 0;
