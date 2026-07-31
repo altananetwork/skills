@@ -4,11 +4,12 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "bun run scripts/sync-data.ts && next dev",
-    "build": "bun run scripts/sync-data.ts && next build && bun run scripts/verify-seo.ts",
+    "build": "bun run scripts/verify-registry.ts && bun run scripts/sync-data.ts && next build && bun run scripts/verify-seo.ts",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "sync": "bun run scripts/sync-data.ts",
-    "verify": "bun run scripts/verify-seo.ts"
+    "verify": "bun run scripts/verify-seo.ts",
+    "verify:registry": "bun run scripts/verify-registry.ts"
   },
   "dependencies": {
     "next": "^15.3.4",
