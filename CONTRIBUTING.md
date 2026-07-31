@@ -20,6 +20,41 @@ Rules:
   what certification verifies.
 - Plain language, no em dashes. Addresses in tables, checksummed.
 
+## What the user has to supply
+
+A play's `Parameters:` sentence is for people. Hosts need the same list in a form they
+can read, or they cannot ask the user for it: a skill whose required inputs are only
+prose gets enabled with nobody ever asked for them.
+
+So each registry entry carries an `inputs` list alongside its `scope`. Maintainers add
+it when they add the entry, from the parameters your playbook already declares. Name
+them in your PR description so nothing is missed.
+
+```json
+"inputs": [
+  { "id": "leaderWallet", "label": "Wallet to follow", "type": "address",
+    "required": true, "askAt": "grant",
+    "help": "The trader whose PancakeSwap trades get mirrored." },
+  { "id": "token", "label": "Token", "type": "address", "required": true,
+    "askAt": "run", "plays": ["token-screen", "watch"] },
+  { "id": "slippagePct", "label": "Slippage", "type": "percent",
+    "required": false, "askAt": "run", "default": "1" }
+]
+```
+
+- `askAt` is `grant` for a value that scopes the whole session, so the host collects it
+  in the enable dialog, or `run` for a value that belongs to one play and is asked for
+  in conversation. `grant` only makes sense on a skill that opens a session.
+- `plays` limits a run-time input to the plays that take it. Leave it out when every
+  play takes it.
+- `type` is one of `address`, `url`, `usd`, `bnb`, `amount`, `percent`, `integer`,
+  `boolean`, `text`.
+- A required run-time input must not carry a `default`. Silently substituting a default
+  for something the user never chose is the failure this field exists to prevent.
+
+`bun run verify:registry` checks all of it, plus that every play declares parameters and
+that each entry's `sha256` matches its playbook. It runs first in `bun run build`.
+
 ## Before you open the PR
 
 Self-test with the same harness we use for certification, on your own machine and your
