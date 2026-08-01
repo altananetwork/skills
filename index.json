@@ -273,7 +273,7 @@
     {
       "id": "copy-trade",
       "name": "Copy Trade",
-      "description": "Mirror a chosen wallet's PancakeSwap trades under hard per-trade and total caps.",
+      "description": "Mirror a wallet you name on PancakeSwap under hard per-trade and total caps.",
       "chain": "bnb",
       "tags": [
         "trading",
@@ -283,9 +283,9 @@
         "meme"
       ],
       "publisher": "Altana",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "skills/copy-trade/SKILL.md",
-      "sha256": "304ddcd8df0ee6d040044146684d5179dc6217cc93ea62d0e461caecdc293ecc",
+      "sha256": "d5458abd494a096f4ba208e7e534259fffdd1b5351a37130ec634514e18d1e37",
       "scope": {
         "contracts": [
           "PancakeSwap V2 Router",
@@ -337,10 +337,11 @@
       "category": "Trading",
       "display": {
         "may": [
-          "Mirror a wallet's PancakeSwap trades",
+          "Mirror the PancakeSwap trades of the wallet you name",
           "Spend up to the caps you set"
         ],
         "mayNot": [
+          "Follow any wallet you did not give it",
           "Exceed per-trade or total caps",
           "Send funds anywhere else",
           "Touch any other app"
