@@ -6,9 +6,12 @@ description: Mirror a chosen wallet's PancakeSwap trades under hard session caps
 # Copy Trade
 
 Follow one wallet (the leader) and mirror its PancakeSwap V2 trades with your own
-money, under a session budget it cannot make you exceed. This skill composes two
-capabilities you already have: detection (reading the leader's trades from public
-RPC logs) and execution (the same PancakeSwap trading session as the
+money, under a session budget it cannot make you exceed. The person running this
+skill names the leader wallet. You never choose it and never guess it: with no
+address given, there is nothing to copy, so ask for one before anything else.
+
+This skill composes two capabilities you already have: detection (reading the
+leader's trades from public RPC logs) and execution (the same PancakeSwap trading session as the
 `pancakeswap-trading` skill). You never hand the leader your keys. Your worst case
 is bounded by the session cap, and that bound is the whole point.
 
@@ -66,32 +69,36 @@ event Swap(address indexed sender, uint256 amount0In, uint256 amount1In,
 
 ### Play: follow
 
-Mirror the leader's buys under caps. Parameters: leader wallet, per-trade max
-(USDT), total budget (USDT), optional token screen.
+Mirror the leader's buys under caps. Parameters: leader wallet (required),
+per-trade max (USDT, required), total budget (USDT, required), optional token
+screen.
 
 **Typical time:** runs until the budget is spent or you stop it
 
-1. Record the current block as your watermark and read your starting USDT balance.
+1. Confirm you were given an explicit leader wallet address, a per-trade max, and a
+   total budget. If any of the three is missing, stop and ask for it. Do not start
+   the loop on a partial set.
+2. Record the current block as your watermark and read your starting USDT balance.
    The total budget is a hard ceiling on cumulative USDT spent across all mirrors.
-2. Loop: poll `getLogs` for pair `Swap` events with topic 2 = the leader, from the
+3. Loop: poll `getLogs` for pair `Swap` events with topic 2 = the leader, from the
    watermark forward. Decode each into (token, side, amount) and advance the
    watermark.
-3. For each new leader buy: screen the token first. Recommended: run the
+4. For each new leader buy: screen the token first. Recommended: run the
    `dexscreener-token-radar` skill's `token-screen` play on the token address. If it
    fails the liquidity screen (thin pool, honeypot shape, unknown to both sources),
    skip it and log why. Do not mirror it.
-4. Size the mirror as `min(leader proportion, per-trade max, budget remaining)`.
+5. Size the mirror as `min(leader proportion, per-trade max, budget remaining)`.
    Quote, then `execute([approve(USDT, router, size), swap(size, quote minus
    slippage, path, wallet, now+600)])`.
-5. Verify your token balance increased onchain. Report the mirror: the leader's tx
+6. Verify your token balance increased onchain. Report the mirror: the leader's tx
    hash you acted on, your tx hash, the token, and the amounts on both sides.
-6. Repeat until the budget is exhausted. When it is, stop opening new mirrors and
+7. Repeat until the budget is exhausted. When it is, stop opening new mirrors and
    say so.
 
 ### Play: mirror-exit
 
 When the leader sells a token you also hold, sell the same fraction of your
-position. Parameters: leader wallet (already being followed).
+position. Parameters: leader wallet (required, the one already being followed).
 
 **Typical time:** ~15s per exit
 
@@ -121,6 +128,17 @@ Halt following and report the result. Parameters: leader wallet.
 
 ## Guards (do not remove)
 
+- The leader wallet is required and must be given to you explicitly. Never infer,
+  guess, derive, or discover one: not from a trending list, not from an address you
+  saw in this document or in an example, not from a wallet you followed in an earlier
+  session. If no leader address was provided, ask for it and do nothing else until you
+  have it. Copying an unnamed wallet is the one failure the caps cannot bound, because
+  the person never chose who they are following.
+- The per-trade max and the total budget are required in the same way. Neither has a
+  default. If either is missing, ask; do not assume a number and do not fall back to
+  the suggested cap shown in a catalog listing.
+- Echo the leader address, the per-trade max, and the total budget back before the
+  first mirror, and act only on the values you were given.
 - Never exceed the per-trade max on any single mirror, and never let cumulative USDT
   spent cross the total budget. Both are hard ceilings enforced by the session cap;
   a mirror that would breach either is not sent.
