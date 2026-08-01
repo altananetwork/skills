@@ -84,7 +84,7 @@ Withdraw part or all of the position. Parameters: amount or "all".
 
 ### Play: position-check
 
-Read-only status. No transaction.
+Read-only status. No transaction. Parameters: none.
 
 **Typical time:** ~5s
 

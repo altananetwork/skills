@@ -25,6 +25,66 @@
         ],
         "spendCapSuggested": "50 USDT"
       },
+      "inputs": [
+        {
+          "id": "token",
+          "label": "Token",
+          "type": "address",
+          "required": true,
+          "askAt": "run",
+          "plays": [
+            "enter-position",
+            "exit-position",
+            "round-trip",
+            "tp-sl-watch"
+          ],
+          "help": "Contract address of the token to trade."
+        },
+        {
+          "id": "amountUsdt",
+          "label": "USDT amount",
+          "type": "usd",
+          "required": true,
+          "askAt": "run",
+          "plays": [
+            "enter-position",
+            "exit-position",
+            "round-trip",
+            "tp-sl-watch"
+          ],
+          "help": "How much USDT to put in. Exiting takes an amount or \"all\"."
+        },
+        {
+          "id": "slippagePct",
+          "label": "Slippage",
+          "type": "percent",
+          "required": false,
+          "askAt": "run",
+          "default": "1"
+        },
+        {
+          "id": "takeProfitPct",
+          "label": "Take profit",
+          "type": "percent",
+          "required": true,
+          "askAt": "run",
+          "plays": [
+            "tp-sl-watch"
+          ],
+          "help": "Gain that triggers the exit."
+        },
+        {
+          "id": "stopLossPct",
+          "label": "Stop loss",
+          "type": "percent",
+          "required": true,
+          "askAt": "run",
+          "plays": [
+            "tp-sl-watch"
+          ],
+          "help": "Loss that triggers the exit."
+        }
+      ],
       "verified": {
         "method": "fork-tested by Altana",
         "date": "2026-07-21"
@@ -66,6 +126,47 @@
         ],
         "spendCapSuggested": "0.1 BNB"
       },
+      "inputs": [
+        {
+          "id": "token",
+          "label": "Token",
+          "type": "address",
+          "required": true,
+          "askAt": "run",
+          "help": "Contract address of the curve token."
+        },
+        {
+          "id": "amountBnb",
+          "label": "BNB to spend",
+          "type": "bnb",
+          "required": true,
+          "askAt": "run",
+          "plays": [
+            "buy-on-curve",
+            "round-trip",
+            "graduation-handoff"
+          ]
+        },
+        {
+          "id": "amountToken",
+          "label": "Amount to sell",
+          "type": "amount",
+          "required": true,
+          "askAt": "run",
+          "plays": [
+            "sell-on-curve"
+          ],
+          "help": "Tokens to sell back to BNB. Also takes \"all\"."
+        },
+        {
+          "id": "slippagePct",
+          "label": "Slippage",
+          "type": "percent",
+          "required": false,
+          "askAt": "run",
+          "default": "3"
+        }
+      ],
       "verified": {
         "method": "fork-tested by Altana",
         "date": "2026-07-21"
@@ -106,6 +207,52 @@
         ],
         "spendCapSuggested": "50 USDT"
       },
+      "inputs": [
+        {
+          "id": "tokenA",
+          "label": "First token",
+          "type": "address",
+          "required": true,
+          "askAt": "run"
+        },
+        {
+          "id": "tokenB",
+          "label": "Second token",
+          "type": "address",
+          "required": true,
+          "askAt": "run"
+        },
+        {
+          "id": "amount",
+          "label": "Amount of one side",
+          "type": "amount",
+          "required": true,
+          "askAt": "run",
+          "plays": [
+            "add-liquidity"
+          ],
+          "help": "The other side is derived from the pool ratio."
+        },
+        {
+          "id": "lpAmount",
+          "label": "LP tokens to burn",
+          "type": "amount",
+          "required": true,
+          "askAt": "run",
+          "plays": [
+            "remove-liquidity"
+          ],
+          "help": "How much of the position to withdraw. Also takes \"all\"."
+        },
+        {
+          "id": "slippagePct",
+          "label": "Slippage",
+          "type": "percent",
+          "required": false,
+          "askAt": "run",
+          "default": "1"
+        }
+      ],
       "verified": {
         "method": "fork-tested by Altana",
         "date": "2026-07-21"
@@ -126,7 +273,7 @@
     {
       "id": "copy-trade",
       "name": "Copy Trade",
-      "description": "Mirror a chosen wallet's PancakeSwap trades under hard per-trade and total caps.",
+      "description": "Mirror a wallet you name on PancakeSwap under hard per-trade and total caps.",
       "chain": "bnb",
       "tags": [
         "trading",
@@ -136,9 +283,9 @@
         "meme"
       ],
       "publisher": "Altana",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "skills/copy-trade/SKILL.md",
-      "sha256": "304ddcd8df0ee6d040044146684d5179dc6217cc93ea62d0e461caecdc293ecc",
+      "sha256": "d5458abd494a096f4ba208e7e534259fffdd1b5351a37130ec634514e18d1e37",
       "scope": {
         "contracts": [
           "PancakeSwap V2 Router",
@@ -146,6 +293,43 @@
         ],
         "spendCapSuggested": "50 USDT"
       },
+      "inputs": [
+        {
+          "id": "leaderWallet",
+          "label": "Wallet to follow",
+          "type": "address",
+          "required": true,
+          "askAt": "grant",
+          "help": "The trader whose PancakeSwap trades get mirrored. You never give them anything; the app only reads their trades."
+        },
+        {
+          "id": "perTradeMaxUsd",
+          "label": "Most to spend per trade",
+          "type": "usd",
+          "required": true,
+          "askAt": "grant",
+          "default": "10",
+          "help": "A hard ceiling on any single mirrored trade."
+        },
+        {
+          "id": "totalBudgetUsd",
+          "label": "Total budget",
+          "type": "usd",
+          "required": true,
+          "askAt": "grant",
+          "default": "50",
+          "help": "Following stops once this much has been spent in total."
+        },
+        {
+          "id": "screenTokens",
+          "label": "Screen tokens before buying",
+          "type": "boolean",
+          "required": false,
+          "askAt": "grant",
+          "default": "true",
+          "help": "Skip anything that fails the liquidity and honeypot check, even when the leader buys it."
+        }
+      ],
       "verified": {
         "method": "fork-tested by Altana",
         "date": "2026-07-21"
@@ -153,10 +337,11 @@
       "category": "Trading",
       "display": {
         "may": [
-          "Mirror a wallet's PancakeSwap trades",
+          "Mirror the PancakeSwap trades of the wallet you name",
           "Spend up to the caps you set"
         ],
         "mayNot": [
+          "Follow any wallet you did not give it",
           "Exceed per-trade or total caps",
           "Send funds anywhere else",
           "Touch any other app"
@@ -179,7 +364,7 @@
       "publisher": "Altana",
       "version": "1.0.0",
       "path": "skills/venus-lending/SKILL.md",
-      "sha256": "f808b07dd43d73a70de9201f97440113ef787874efc3acbea14a0dd18ac96962",
+      "sha256": "69bcf2a17ffe4624dcb9d98321299f166e045787a6ffad1219f0f5d331f77bf7",
       "scope": {
         "contracts": [
           "Venus vUSDT market",
@@ -187,6 +372,20 @@
         ],
         "spendCapSuggested": "100 USDT"
       },
+      "inputs": [
+        {
+          "id": "amountUsdt",
+          "label": "USDT amount",
+          "type": "usd",
+          "required": true,
+          "askAt": "run",
+          "plays": [
+            "supply",
+            "withdraw"
+          ],
+          "help": "Withdraw also takes \"all\"."
+        }
+      ],
       "verified": {
         "method": "fork-tested by Altana",
         "date": "2026-07-21"
@@ -225,8 +424,36 @@
           "Permit2",
           "USDT (BSC-USD)"
         ],
-        "spendCapSuggested": "per-payment maximum"
+        "spendCapSuggested": "25 USDT"
       },
+      "inputs": [
+        {
+          "id": "maxPricePerPaymentUsd",
+          "label": "Most to pay per request",
+          "type": "usd",
+          "required": true,
+          "askAt": "grant",
+          "default": "1",
+          "help": "Any invoice above this is refused instead of paid."
+        },
+        {
+          "id": "totalBudgetUsd",
+          "label": "Total budget",
+          "type": "usd",
+          "required": true,
+          "askAt": "grant",
+          "default": "25",
+          "help": "Paying stops once this much has been spent in total."
+        },
+        {
+          "id": "resourceUrl",
+          "label": "Resource URL",
+          "type": "url",
+          "required": true,
+          "askAt": "run",
+          "help": "The paid endpoint to fetch."
+        }
+      ],
       "verified": {
         "method": "fork-tested by Altana",
         "date": "2026-07-21"
@@ -268,6 +495,40 @@
         ],
         "spendCapSuggested": "0.5 BNB"
       },
+      "inputs": [
+        {
+          "id": "amountBnb",
+          "label": "BNB amount",
+          "type": "bnb",
+          "required": true,
+          "askAt": "run",
+          "plays": [
+            "stake"
+          ]
+        },
+        {
+          "id": "amountSlisBnb",
+          "label": "slisBNB amount",
+          "type": "amount",
+          "required": true,
+          "askAt": "run",
+          "plays": [
+            "unstake-request"
+          ],
+          "help": "Also takes \"all\"."
+        },
+        {
+          "id": "requestIndex",
+          "label": "Withdrawal request",
+          "type": "integer",
+          "required": false,
+          "askAt": "run",
+          "default": "0",
+          "plays": [
+            "claim"
+          ]
+        }
+      ],
       "verified": {
         "method": "fork-tested by Altana",
         "date": "2026-07-21"
@@ -301,7 +562,7 @@
       "publisher": "Altana",
       "version": "1.0.0",
       "path": "skills/aave-v3-lending/SKILL.md",
-      "sha256": "fd7a2f2bc825a7d493c7cc160c964bfa0adefd4ac5951c6c6bbb229dbf821b7f",
+      "sha256": "20416c8f288207d32abc6217b5cf7ef239d4fa80e1cbbe8184e5d4c892a82f81",
       "scope": {
         "contracts": [
           "Aave V3 Pool",
@@ -309,6 +570,20 @@
         ],
         "spendCapSuggested": "50 USDT"
       },
+      "inputs": [
+        {
+          "id": "amountUsdt",
+          "label": "USDT amount",
+          "type": "usd",
+          "required": true,
+          "askAt": "run",
+          "plays": [
+            "supply",
+            "withdraw"
+          ],
+          "help": "Withdraw also takes \"all\"."
+        }
+      ],
       "verified": {
         "method": "fork-tested by Altana",
         "date": "2026-07-21"
@@ -349,6 +624,53 @@
         "contracts": [],
         "spendCapSuggested": "none, research only"
       },
+      "inputs": [
+        {
+          "id": "token",
+          "label": "Token",
+          "type": "address",
+          "required": true,
+          "askAt": "run",
+          "plays": [
+            "token-screen",
+            "watch"
+          ],
+          "help": "Contract address of the token to look at."
+        },
+        {
+          "id": "condition",
+          "label": "Condition to watch for",
+          "type": "text",
+          "required": true,
+          "askAt": "run",
+          "plays": [
+            "watch"
+          ],
+          "help": "Price above or below a number, a liquidity drop, or a volume spike."
+        },
+        {
+          "id": "count",
+          "label": "How many",
+          "type": "integer",
+          "required": false,
+          "askAt": "run",
+          "default": "10",
+          "plays": [
+            "trending-scan"
+          ]
+        },
+        {
+          "id": "intervalSeconds",
+          "label": "Check every",
+          "type": "integer",
+          "required": false,
+          "askAt": "run",
+          "default": "30",
+          "plays": [
+            "watch"
+          ]
+        }
+      ],
       "verified": {
         "method": "fork-tested by Altana",
         "date": "2026-07-21"
@@ -386,6 +708,65 @@
         "contracts": [],
         "spendCapSuggested": "none, research only"
       },
+      "inputs": [
+        {
+          "id": "wallet",
+          "label": "Wallet to watch",
+          "type": "address",
+          "required": true,
+          "askAt": "run",
+          "plays": [
+            "watch-wallet",
+            "profile-wallet"
+          ],
+          "help": "The address to follow or profile."
+        },
+        {
+          "id": "token",
+          "label": "Token",
+          "type": "address",
+          "required": true,
+          "askAt": "run",
+          "plays": [
+            "find-early-buyers"
+          ],
+          "help": "Contract address whose first buyers you want."
+        },
+        {
+          "id": "intervalSeconds",
+          "label": "Check every",
+          "type": "integer",
+          "required": false,
+          "askAt": "run",
+          "default": "30",
+          "plays": [
+            "watch-wallet"
+          ]
+        },
+        {
+          "id": "windowBlocks",
+          "label": "How far back",
+          "type": "integer",
+          "required": false,
+          "askAt": "run",
+          "default": "20000",
+          "plays": [
+            "profile-wallet"
+          ],
+          "help": "Blocks to look back over. 20000 is about 17 hours."
+        },
+        {
+          "id": "count",
+          "label": "How many",
+          "type": "integer",
+          "required": false,
+          "askAt": "run",
+          "default": "10",
+          "plays": [
+            "find-early-buyers"
+          ]
+        }
+      ],
       "verified": {
         "method": "fork-tested by Altana",
         "date": "2026-07-21"
