@@ -17,6 +17,7 @@ export const site = {
   githubOrgUrl: "https://github.com/altananetwork",
   docsUrl: "https://docs.altana.network",
   explorerUrl: "https://explorer.altana.network",
+  xpUrl: "https://xp.altana.network",
   mcpPackage: "@altananetwork/mcp",
   rawRegistryUrl:
     "https://raw.githubusercontent.com/altananetwork/skills/main/index.json",
