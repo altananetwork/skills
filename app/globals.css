@@ -280,7 +280,17 @@ footer { border-top: 1px solid #232320; background: var(--ink); color: #8a8a85; 
 .state { padding: 80px 0; text-align: center; color: var(--muted); font-size: 16px; }
 
 /* ---- submit page ---- */
-.submit-blocks { padding-top: 8px; padding-bottom: 72px; }
+/* One gap above Step 1 and the same gap between the steps, both 40px.
+   .sub-section has no padding or border, so .section-t's 36px top margin
+   collapses through it: between the steps the visible gap is max(40, 36) =
+   40, and on the first section the 36 escapes the block entirely and stacks
+   on the shelf's padding, which is how the rule ended up 76px clear of Step 1
+   while Step 2 sat 40px clear of Step 1's cards. Zeroing that first margin
+   leaves the shelf padding as the whole gap. The shelf keeps its own 44 on
+   the home page, where it separates a filter row rather than a title. */
+.submit-shelf { padding-top: 40px; }
+.submit-blocks { padding-top: 0; padding-bottom: 72px; }
+.submit-blocks .sub-section:first-child .section-t { margin-top: 0; }
 .sub-section { margin-top: 40px; }
 .sub-lead { font-size: 15.5px; line-height: 1.6; color: var(--body); max-width: 640px; margin-top: 8px; }
 .code-card {

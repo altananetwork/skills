@@ -38,7 +38,7 @@ export default function Submit() {
         </div>
       </section>
 
-      <section className="shelf">
+      <section className="shelf submit-shelf">
         <div className="wrap submit-blocks">
           <div className="sub-section" style={{ marginTop: 0 }}>
             <div className="section-t">Step 1. Get the file written</div>
