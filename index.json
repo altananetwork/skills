@@ -4,7 +4,7 @@
     {
       "id": "pancakeswap-trading",
       "name": "PancakeSwap Trading",
-      "description": "Buy and sell tokens on PancakeSwap on BNB Chain through an Altana session.",
+      "description": "Buy and sell tokens through an Altana session.",
       "chain": "bnb",
       "tags": [
         "trading",
@@ -99,7 +99,7 @@
           "Send funds anywhere else",
           "Touch any other app or token"
         ],
-        "exampleAsk": "ape $20 into $TOKEN on pancakeswap, sell if it 2x's"
+        "exampleAsk": "ape $20 into $TOKEN, sell at 30% profit"
       }
     },
     {

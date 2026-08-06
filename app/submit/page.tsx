@@ -23,22 +23,22 @@ export default function Submit() {
         dangerouslySetInnerHTML={{ __html: jsonLdScript(submitJsonLd()) }}
       />
 
-      <section className="hero">
+      <section className="hero hero-split">
         <div className="wrap">
           <h1>
-            Put your protocol
+            Your protocol
             <br />
-            in every agent
+            in every agent.
           </h1>
           <p className="intro">
             A skill is one markdown file that teaches AI agents how to use your protocol,
             always inside the limits their owner sets. Submit one, and every agent connected
-            to Altana can find it and act on it. The whole process is a pull request.
+            to Altana can find it and act on it.
           </p>
         </div>
       </section>
 
-      <section className="shelf">
+      <section className="shelf submit-shelf">
         <div className="wrap submit-blocks">
           <div className="sub-section" style={{ marginTop: 0 }}>
             <div className="section-t">Step 1. Get the file written</div>
