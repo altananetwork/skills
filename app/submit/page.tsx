@@ -26,14 +26,14 @@ export default function Submit() {
       <section className="hero hero-split">
         <div className="wrap">
           <h1>
-            Put your protocol
+            Your protocol
             <br />
-            in every agent
+            in every agent.
           </h1>
           <p className="intro">
             A skill is one markdown file that teaches AI agents how to use your protocol,
             always inside the limits their owner sets. Submit one, and every agent connected
-            to Altana can find it and act on it. The whole process is a pull request.
+            to Altana can find it and act on it.
           </p>
         </div>
       </section>
