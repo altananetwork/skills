@@ -79,6 +79,21 @@ header {
 .hero { padding: 88px 0 56px; }
 h1 { font-size: clamp(40px, 5.4vw, 68px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.02; }
 .intro { margin-top: 14px; max-width: 620px; font-size: 17px; line-height: 1.65; color: var(--body); }
+/* Heading and intro side by side instead of stacked, on pages whose hero has
+   nothing else in it. Stacked, those pages leave the whole right half of the
+   band empty and push the first real content a screen down. Baselines are
+   aligned at the bottom so the paragraph reads as a caption to the heading
+   rather than a second column starting over. The columns and the gap are the
+   ones .paths uses, so the intro sits on the same line as the right hand card
+   below it instead of a few pixels off it. */
+.hero-split .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: end; }
+.hero-split .intro { margin-top: 0; max-width: none; }
+@media (max-width: 900px) {
+  .hero-split .wrap { display: block; }
+  /* Back to a stacked hero, so the measure cap the column made redundant
+     matters again. */
+  .hero-split .intro { margin-top: 14px; max-width: 620px; }
+}
 .mcp-search {
   margin-top: 32px; display: flex; align-items: center; gap: 12px; max-width: 640px;
   background: #fff; border: 1px solid var(--blue-soft); border-radius: 12px;

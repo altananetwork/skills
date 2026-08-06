@@ -23,7 +23,7 @@ export default function Submit() {
         dangerouslySetInnerHTML={{ __html: jsonLdScript(submitJsonLd()) }}
       />
 
-      <section className="hero">
+      <section className="hero hero-split">
         <div className="wrap">
           <h1>
             Put your protocol
