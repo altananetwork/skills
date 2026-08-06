@@ -144,7 +144,10 @@ h1 { font-size: clamp(40px, 5.4vw, 68px); font-weight: 600; letter-spacing: -0.0
 
 /* footer */
 footer { border-top: 1px solid #232320; background: var(--ink); color: #8a8a85; }
-.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 30px 0 34px; }
+/* Vertical padding only: this element is also a .wrap, and the padding
+   shorthand would zero out the gutter the wrap sets, putting the logo and the
+   copyright flush against both edges on any viewport under the 1440 max. */
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-top: 30px; padding-bottom: 34px; }
 .foot img { height: 18px; width: auto; display: block; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 22px; }
 .foot nav a { font-size: 14px; color: #b9b9b4; }
