@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { site } from "@/lib/site";
 
 const links = [
@@ -42,6 +43,11 @@ export function Nav() {
               {l.label}
             </a>
           ))}
+          {/* Inside the link row rather than beside it, so it stacks into the
+              menu panel on small screens instead of disappearing with it. */}
+          <Link href="/submit" className="btn btn-primary btn-sm" onClick={close}>
+            Submit a skill
+          </Link>
         </nav>
       </div>
     </header>
