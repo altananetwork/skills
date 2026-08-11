@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "_comment": "Verified sites the desktop app's address bar suggests. Curated by hand: every host here is one keystroke from a wallet connect button, so additions are reviewed like code, not appended like bookmarks. Served at /sites.json; the app refreshes it periodically and falls back to its built-in list when unreachable.",
+  "sites": [
+    { "name": "PancakeSwap", "host": "pancakeswap.finance", "url": "https://pancakeswap.finance/swap", "keywords": ["swap", "dex", "cake", "trade"] },
+    { "name": "Four.meme", "host": "four.meme", "url": "https://four.meme", "keywords": ["meme", "launch", "fourmeme"] },
+    { "name": "Aave", "host": "app.aave.com", "url": "https://app.aave.com", "keywords": ["lend", "lending", "borrow", "supply"] },
+    { "name": "Venus", "host": "app.venus.io", "url": "https://app.venus.io", "keywords": ["lend", "lending", "borrow", "xvs"] },
+    { "name": "DexScreener", "host": "dexscreener.com", "url": "https://dexscreener.com", "keywords": ["charts", "screener", "pairs", "price"] },
+    { "name": "BscScan", "host": "bscscan.com", "url": "https://bscscan.com", "keywords": ["explorer", "scan", "tx", "transaction"] },
+    { "name": "Uniswap", "host": "app.uniswap.org", "url": "https://app.uniswap.org", "keywords": ["swap", "dex", "trade"] },
+    { "name": "Curve", "host": "curve.fi", "url": "https://curve.fi", "keywords": ["swap", "stable", "pools"] },
+    { "name": "Lido", "host": "stake.lido.fi", "url": "https://stake.lido.fi", "keywords": ["stake", "staking", "steth"] },
+    { "name": "DefiLlama", "host": "defillama.com", "url": "https://defillama.com", "keywords": ["tvl", "stats", "protocols"] },
+    { "name": "CoinGecko", "host": "coingecko.com", "url": "https://www.coingecko.com", "keywords": ["price", "prices", "market"] },
+    { "name": "Polymarket", "host": "polymarket.com", "url": "https://polymarket.com", "keywords": ["predict", "prediction", "markets", "bet"] },
+    { "name": "OpenSea", "host": "opensea.io", "url": "https://opensea.io", "keywords": ["nft", "collectibles"] },
+    { "name": "DeBank", "host": "debank.com", "url": "https://debank.com", "keywords": ["portfolio", "tracker"] },
+    { "name": "Etherscan", "host": "etherscan.io", "url": "https://etherscan.io", "keywords": ["explorer", "scan", "tx", "transaction"] }
+  ]
+}

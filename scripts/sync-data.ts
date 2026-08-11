@@ -30,6 +30,8 @@ if (!existsSync(indexSrc)) {
 }
 
 copyInto(indexSrc, resolve(PUBLIC, "index.json"));
+// The address-bar catalog rides the same pipeline as the registry.
+copyInto(resolve(ROOT, "sites.json"), resolve(PUBLIC, "sites.json"));
 
 // Start clean so a skill removed from the registry stops being served.
 rmSync(resolve(PUBLIC, "skills"), { recursive: true, force: true });
